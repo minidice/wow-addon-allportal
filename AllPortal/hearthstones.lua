@@ -43,4 +43,5 @@ A.data.categoryItems.hearthstones = {
   { type = "toy", id = 263489, hearthstone = true, name = "나루의 품" },
   { type = "toy", id = 263933, hearthstone = true, name = "사냥감 추적자의 귀환석" },
   { type = "toy", id = 265100, hearthstone = true, name = "핵감시관의 귀환석" },
+  { type = "toy", id = 281615, hearthstone = true, enName = "Shadeweaver's Hearthstone" },
 }

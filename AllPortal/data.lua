@@ -12,7 +12,8 @@ local locale = GetLocale()
 local L = {
   enUS = {
     addon_title        = "AllPortal",
-    current_season     = "Hero's Path: Midnight Season 1",
+    current_season     = "Hero's Path: Midnight Season 2",
+    midnight_s1        = "Hero's Path: Midnight Season 1",
     mage_portal        = "Portals & Teleports",
     hearthstones       = "Hearthstones",
     toys               = "Toys",
@@ -63,7 +64,8 @@ local L = {
   },
   koKR = {
     addon_title        = "올포탈",
-    current_season     = "영웅의 길: 한밤 1 시즌",
+    current_season     = "영웅의 길: 한밤 2 시즌",
+    midnight_s1        = "영웅의 길: 한밤 1 시즌",
     mage_portal        = "포탈",
     hearthstones       = "귀환",
     toys               = "장난감",
@@ -120,7 +122,8 @@ A.T = L[locale] or L.enUS
 -- Category metadata (left-panel order)
 -- ============================================================
 A.data.categories = {
-  { id = "current_season", labelKey = "current_season", isCurrentSeason = true },
+  { id = "current_season", labelKey = "current_season", isCurrentSeason = true, isSeason = true },
+  { id = "midnight_s1",    labelKey = "midnight_s1",    isSeason = true },
   { id = "mage_portal",    labelKey = "mage_portal",    classRequired = "MAGE" },
   { id = "hearthstones",   labelKey = "hearthstones",   hasHearthHint = true },
   { id = "misc",           labelKey = "misc" },
@@ -128,7 +131,7 @@ A.data.categories = {
   { id = "toys",           labelKey = "toys" },
   { id = "use_items",      labelKey = "use_items" },
   { id = "equip_items",    labelKey = "equip_items" },
-  -- separator drawn between index 8 and 9 in UI
+  -- separator drawn between index 9 and 10 in UI
   { id = "mp_midnight",    labelKey = "mp_midnight" },
   { id = "mp_tww",         labelKey = "mp_tww" },
   { id = "mp_df",          labelKey = "mp_df" },
@@ -141,7 +144,7 @@ A.data.categories = {
   { id = "mp_wrath",       labelKey = "mp_wrath" },
 }
 
-A.data.SEPARATOR_AFTER_INDEX = 8
+A.data.SEPARATOR_AFTER_INDEX = 9
 
 -- ============================================================
 -- Category items
@@ -156,6 +159,18 @@ A.data.categoryItems = {
   -- UPDATE THIS TABLE EACH SEASON PATCH.
   -- Confirm spellIDs: /dump GetSpellInfo(<id>) in-game
   current_season = {
+    { type = "spell", id = 1286809, name = "죽음의 골목", enName = "Murder Row" },
+    { type = "spell", id = 1286831, name = "왕들의 안식처", enName = "Kings' Rest" },
+    { type = "spell", id = 1286812, name = "송곳니의 제단", enName = "Altar of Fangs" },
+    { type = "spell", id = 1286828, name = "세스랄리스 사원", enName = "Temple of Sethraliss" },
+    { type = "spell", id = 393256, name = "루비 생명의 웅덩이", enName = "Ruby Life Pools" },
+    { type = "spell", id = 1286801, name = "눈부신 골짜기", enName = "The Blinding Vale" },
+    { type = "spell", id = 1286807, name = "날로라크의 소굴", enName = "Den of Nalorakk" },
+    { type = "spell", id = 1286804, name = "공허흉터 투기장", enName = "Voidscar Arena" },
+  },
+
+  -- ── Previous season (Midnight Season 1) ───────────────────
+  midnight_s1 = {
     { type = "spell", id = 1254572, name = "마법 학자의 정원", enName = "Magisters' Terrace" },
     { type = "spell", id = 1254563, name = "공결탑 제나스", enName = "Nexus-Point Xenas" },
     { type = "spell", id = 159898, name = "하늘탑", enName = "Skyreach" },
@@ -417,6 +432,8 @@ A.data.categoryItems = {
     { type = "spell", id = 410074, name = "썩은굴", enName = "The Underrot" },
     { type = "spell", id = 424167, name = "웨이크레스트 저택", enName = "Waycrest Manor" },
     { type = "spell", id = 424187, name = "아탈다자르", enName = "Atal'Dazar" },
+    { type = "spell", id = 1286831, name = "왕들의 안식처", enName = "Kings' Rest" },
+    { type = "spell", id = 1286828, name = "세스랄리스 사원", enName = "Temple of Sethraliss" },
     { type = "spell", id = 445418, faction = "Horde", name = "보랄러스 공성전", enName = "Siege of Boralus" },
     { type = "spell", id = 464256, faction = "Alliance", name = "보랄러스 공성전", enName = "Siege of Boralus" },
     { type = "spell", id = 467555, faction = "Horde", name = "왕노다지 광산!!", enName = "The MOTHERLODE!!" },
@@ -461,6 +478,11 @@ A.data.categoryItems = {
     { type = "spell", id = 1254563, name = "공결탑 제나스", enName = "Nexus-Point Xenas" },
     { type = "spell", id = 1254400, name = "윈드러너 첨탑", enName = "Windrunner Spire" },
     { type = "spell", id = 1254559, name = "마이사라 동굴", enName = "Maisara Caverns" },
+    { type = "spell", id = 1286809, name = "죽음의 골목", enName = "Murder Row" },
+    { type = "spell", id = 1286812, name = "송곳니의 제단", enName = "Altar of Fangs" },
+    { type = "spell", id = 1286801, name = "눈부신 골짜기", enName = "The Blinding Vale" },
+    { type = "spell", id = 1286807, name = "날로라크의 소굴", enName = "Den of Nalorakk" },
+    { type = "spell", id = 1286804, name = "공허흉터 투기장", enName = "Voidscar Arena" },
   },
 }
 
@@ -642,6 +664,39 @@ function A.data.IsEntryVisible(entry)
 end
 
 -- ============================================================
+-- API wrappers: deprecated globals (GetItemCount, IsEquippedItem,
+-- GetItemCooldown, GetSpellCooldown) are gone in newer clients.
+-- ============================================================
+local function ItemCount(itemID)
+  local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
+  return fn and fn(itemID, false) or 0
+end
+
+local function IsItemEquipped(itemID)
+  local fn = (C_Item and C_Item.IsEquippedItem) or IsEquippedItem
+  return fn and fn(itemID) and true or false
+end
+
+local function ItemCooldown(itemID)
+  local fn = (C_Container and C_Container.GetItemCooldown)
+    or (C_Item and C_Item.GetItemCooldown)
+    or GetItemCooldown
+  if not fn then return 0, 0 end
+  local s, d = fn(itemID)
+  return s or 0, d or 0
+end
+
+local function SpellCooldown(spellID)
+  local info = C_Spell and C_Spell.GetSpellCooldown and C_Spell.GetSpellCooldown(spellID)
+  if info then return info.startTime or 0, info.duration or 0 end
+  if GetSpellCooldown then
+    local s, d = GetSpellCooldown(spellID)
+    return s or 0, d or 0
+  end
+  return 0, 0
+end
+
+-- ============================================================
 -- Helper: is the entry "owned/usable" (used by the filter)?
 -- ============================================================
 function A.data.IsEntryOwned(entry)
@@ -655,7 +710,7 @@ function A.data.IsEntryOwned(entry)
   elseif entry.type == "toy" then
     return PlayerHasToy(entry.id) and C_ToyBox.IsToyUsable(entry.id)
   elseif entry.type == "item" then
-    return GetItemCount(entry.id, false) > 0 or IsEquippedItem(entry.id)
+    return (ItemCount(entry.id) > 0) or IsItemEquipped(entry.id)
   elseif entry.type == "house" then
     return housesByZone[entry.zoneId] ~= nil
   end
@@ -668,19 +723,10 @@ end
 function A.data.GetEntryCooldown(entry)
   if entry.type == "spellPair" then
     return 0, 0
-  elseif entry.type == "spell" then
-    local info = C_Spell and C_Spell.GetSpellCooldown and C_Spell.GetSpellCooldown(entry.id)
-    if info then return info.startTime, info.duration end
-    local s, d = GetSpellCooldown(entry.id)
-    return s or 0, d or 0
-  elseif entry.type == "house" then
-    local info = C_Spell and C_Spell.GetSpellCooldown and C_Spell.GetSpellCooldown(entry.id)
-    if info then return info.startTime, info.duration end
-    local s, d = GetSpellCooldown(entry.id)
-    return s or 0, d or 0
+  elseif entry.type == "spell" or entry.type == "house" then
+    return SpellCooldown(entry.id)
   else
-    local s, d = GetItemCooldown(entry.id)
-    return s or 0, d or 0
+    return ItemCooldown(entry.id)
   end
 end
 

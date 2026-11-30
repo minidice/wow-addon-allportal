@@ -291,6 +291,8 @@ local function ClearRandomHearthButton(btn)
 end
 
 local function PrepareRandomHearthButton(btn)
+  -- Secure attributes cannot be changed in combat (hearthstones are unusable there anyway).
+  if InCombatLockdown() then return end
   local display = btn.displayButton or btn
   local T = A.T or {}
   local candidates = A.data.GetUsableFavoriteHearthstones and A.data.GetUsableFavoriteHearthstones() or {}
@@ -1111,7 +1113,23 @@ ApplyHearthFavoriteSelection = function(checked)
   end
 end
 
+local hearthRefreshPending = false
+local hearthRegenFrame = CreateFrame("Frame")
+hearthRegenFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+hearthRegenFrame:SetScript("OnEvent", function()
+  if not hearthRefreshPending then return end
+  hearthRefreshPending = false
+  if UI.currentCategoryId == "hearthstones" and hearthPanel:IsShown() and RefreshHearthPanel then
+    RefreshHearthPanel()
+  end
+end)
+
 RefreshHearthPanel = function()
+  -- Rows hold secure action buttons; creating/moving them in combat is blocked.
+  if InCombatLockdown() then
+    hearthRefreshPending = true
+    return
+  end
   for _, row in pairs(hearthRows) do row:Hide() end
   wipe(hearthEntries)
 
@@ -1273,7 +1291,12 @@ local function ShouldShowEntry(entry)
 end
 
 local function IsHeroPathCategory(catId)
-  return catId == "current_season" or (type(catId) == "string" and catId:match("^mp_"))
+  if type(catId) ~= "string" then return false end
+  if catId:match("^mp_") then return true end
+  for _, cat in ipairs(A.data.categories) do
+    if cat.id == catId then return cat.isSeason and true or false end
+  end
+  return false
 end
 
 local function ApplyCategoryLayout(catId)
